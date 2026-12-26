@@ -64,6 +64,18 @@ risk:
   max_game_fraction: 0.03          # all open stakes on one game (all agents, all markets) <= 3% of bankroll
   max_open_fraction: 0.10          # all open stakes overall <= 10% of bankroll
 
+picks:
+  # Forced pick: one bet on EVERY game, the least bad price among moneyline, spread and total. A baseline, not a strategy
+  # (expected CLV about minus the books' margin). Named control_* so it stays out of the gate numbers.
+  enabled: false
+  agent: control_picks
+  model_id: picks-v1
+  shopping_books: [draftkings, fanduel, betmgm, betrivers]
+  max_edge: 0.08
+  flat_stake: 10                     # pesos
+  min_minutes_to_tip: 30
+  max_snapshot_age_minutes: 10
+
 hoops:
   # Second price feed (HoopsAPI free plan). One request per Odds API morning/closing snapshot, same moment, so the two
   # feeds can be compared. Never replaces The Odds API; a failure here never fails the main task.

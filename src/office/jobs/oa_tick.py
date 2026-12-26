@@ -15,7 +15,7 @@ import yaml
 
 from office.core.config import ROOT, limits
 from office.core.db import connect
-from office.betting import control_bets, kelly, oa_settle, shopper
+from office.betting import control_bets, kelly, oa_settle, picks, shopper
 from office.core.events import emit
 from office.gateway import budget
 from office.jobs import runlog
@@ -171,6 +171,18 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     detail["shopper_error"] = f"{type(e).__name__}: {str(e)[:150]}"
                     print(f"  shopper failed: {detail['shopper_error']}")
+            if ok and t.kind == "odds" and t.window == "morning":
+                try:   # forced pick per game (control_picks): a baseline so every game has an entry; excluded from the gates
+                    allc = load_all_cfg()
+                    bank = yaml.safe_load(Path(ROOT / "config" / "bankroll.yaml").read_text(encoding="utf-8"))
+                    with conn.transaction():
+                        pk = picks.run(conn, now, allc["picks"], allc["settle"], kelly.rules_from_config(bank),
+                                       float(bank["starting_bankroll"]))
+                    detail["picks"] = pk
+                    print(f"  picks: {pk}")
+                except Exception as e:  # noqa: BLE001
+                    detail["picks_error"] = f"{type(e).__name__}: {str(e)[:150]}"
+                    print(f"  picks failed: {detail['picks_error']}")
             if ok and t.kind == "odds":
                 try:   # second price feed; a failure here must never fail the main task
                     detail["hoops"] = run_hoops(conn, now, t.window)

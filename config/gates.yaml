@@ -1,0 +1,13 @@
+# Gates and the per-agent value-add test (decision 10 and Phase 3 step 5). Thresholds live here, never in code.
+# Initial values, set before any agent has data. Change them only with a written reason in docs/DECISIONS.md.
+agent_min_graded: 300              # an agent is judged (keep / switch off) only after this many graded bets
+agent_min_predictions: 300         # a view agent's probability shifts are judged only after this many graded meetings
+gate_min_graded: 100               # gate for PRIVATE Telegram (no money): graded real bets (control_* excluded). Lowered from 300 on 2026-12-26 by the user.
+real_money_min_graded: 300         # gate for any real money: stays at 300 (profit and calibration need far more data than CLV)
+calibration:
+  min_n: 100                       # below this the slope is reported as 'not enough data'
+  slope_low: 0.8
+  slope_high: 1.2                  # point estimate must be inside, and the 95% interval must contain 1.0
+clv:
+  require_positive_mean: true      # the brief's gate
+  advisory_lower_bound_positive: true   # stricter reading, shown but advisory until approved

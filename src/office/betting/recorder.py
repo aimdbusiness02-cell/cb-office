@@ -147,7 +147,8 @@ def summary(conn, scope: str = "real") -> dict:
            "open": conn.execute(f"select count(*) from bets where status='open' {cond}").fetchone()[0],
            "clv_simple": simple, "clv_weighted": weighted, "warnings": []}
     if n < 300:
-        out["warnings"].append(f"only {n} graded bets: the gate needs 300, and profit on a small sample is mostly noise")
+        out["warnings"].append(f"only {n} graded bets: the Telegram gate needs 100 and real money 300 (config/gates.yaml); "
+                               "profit on a small sample is mostly noise")
     if profit > 0 and simple["mean"] is not None and simple["mean"] < 0:
         out["warnings"].append("profit looks good but average CLV is NEGATIVE: treat the profit as luck")
     return out
