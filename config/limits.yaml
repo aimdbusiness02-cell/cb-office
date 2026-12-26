@@ -21,7 +21,7 @@ odds:
     scores_cost: 2
     assumed_cost_per_call: 3
     our_monthly_cap: 450          # keep a reserve of 50
-    our_daily_cap: 20             # a very busy slate (Christmas Day): 1 morning + 5 closing odds calls (18) + scores (2)
+    our_daily_cap: 30             # a very busy slate (Christmas Day): 1 morning + 5 closing odds calls (18) + scores (2)
 
   hoopsapi:
     # Source: hoopsapi.com pricing page and Terms section 4 (read 2026-12-26): free plan 10 requests/day, resets at
