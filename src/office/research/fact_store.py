@@ -59,10 +59,18 @@ def build_for_snapshot(conn, snapshot_id: int, *, store: bool = True) -> list[di
     out = []
     for ev in events:
         event = {"event_id": ev[0], "commence_time": ev[1], "home_team": ev[2], "away_team": ev[3]}
+        # Baseline for "how far has the market moved": the latest MORNING snapshot (within baseline_morning_max_hours)
+        # that lists the game, so overnight drift from a previous night's closing is not counted; else the earliest one.
         base = conn.execute(
-            "select s.snapshot_id, s.kind, s.fetched_at from oa_snapshots s where s.fetched_at <= %s and exists"
-            " (select 1 from oa_lines l where l.snapshot_id=s.snapshot_id and l.event_id=%s) order by s.fetched_at limit 1",
-            (snap[2], ev[0])).fetchone()
+            "select s.snapshot_id, s.kind, s.fetched_at from oa_snapshots s where s.kind='morning' and s.fetched_at <= %s"
+            " and s.fetched_at >= %s and exists (select 1 from oa_lines l where l.snapshot_id=s.snapshot_id and l.event_id=%s)"
+            " order by s.fetched_at desc limit 1",
+            (snap[2], snap[2] - dt.timedelta(hours=float(cfg.get("baseline_morning_max_hours", 24))), ev[0])).fetchone()
+        if base is None:
+            base = conn.execute(
+                "select s.snapshot_id, s.kind, s.fetched_at from oa_snapshots s where s.fetched_at <= %s and exists"
+                " (select 1 from oa_lines l where l.snapshot_id=s.snapshot_id and l.event_id=%s) order by s.fetched_at limit 1",
+                (snap[2], ev[0])).fetchone()
         baseline = None
         if base:
             baseline = {"snapshot_id": base[0], "kind": base[1], "fetched_at": base[2], "lines": _lines(conn, base[0], ev[0])}

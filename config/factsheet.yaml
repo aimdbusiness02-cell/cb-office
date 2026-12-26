@@ -4,6 +4,7 @@
 movement:
   small: {moneyline_pp: 2.0, margin_pts: 0.5, total_pts: 1.0}
   big:   {moneyline_pp: 4.0, margin_pts: 1.5, total_pts: 3.0}
+baseline_morning_max_hours: 24         # movement is measured from the latest morning snapshot in this window (else the earliest snapshot)
 schedule_known_since: "2026-12-24"     # our own schedule starts here; earlier games are unknown, not "rested"
 hoops:
   snapshot_match_minutes: 20           # second-feed snapshot must be this close in time to the Odds API snapshot
