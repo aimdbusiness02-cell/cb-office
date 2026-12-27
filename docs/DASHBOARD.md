@@ -1,7 +1,7 @@
 # Dashboard data layer (Phase 4)
 
 The dashboard is for ONE signed-in owner. The public (anon) key reads nothing. Migrations: `0011_dashboard_views.sql`
-(the views), `0012_login_only.sql` (login-only, owner check, per-book odds movement).
+(the views), `0012_login_only.sql` (login-only, owner check, per-book odds movement), `0013_games_view.sql` (game list).
 
 ## Who can read what
 - `anon` (the public key): no privilege on any table, view or the `dash` schema.
@@ -21,6 +21,7 @@ The dashboard is for ONE signed-in owner. The public (anon) key reads nothing. M
 | `v_status` | last tick, last snapshot, credits remaining, server time |
 | `v_events` | the last 100 agent events (counts and reasons only) |
 | `v_upcoming` | next games with the movement label (none, small, big, unknown) |
+| `v_games` | games from the last 3 days and upcoming (id, teams, tip, score, snapshot count; no prices), for the movement picker |
 | `v_odds_movement` | per game, per bookmaker, per snapshot: market, side, line, decimal price (The Odds API only, last 3 days and upcoming) |
 
 ## Safety rules (enforced by `tests/test_dashboard_views.py`)

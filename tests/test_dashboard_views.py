@@ -12,7 +12,7 @@ load_env()
 pytestmark = pytest.mark.skipif(not os.environ.get("SUPABASE_DB_URL"), reason="no database configured")
 
 VIEWS = ["v_bankroll", "v_overview", "v_agents", "v_open_bets", "v_recent_bets", "v_bet_slip", "v_budget", "v_status",
-         "v_events", "v_upcoming"]
+         "v_events", "v_upcoming", "v_games"]
 ALL_VIEWS = VIEWS + ["v_odds_movement"]
 LOCKED = ["bets", "bankroll_ledger", "events", "fact_sheets", "oa_lines", "oa_snapshots", "oa_events", "hp_lines",
           "meetings", "meeting_notes", "llm_cache", "budget_ledger", "job_runs", "app_owner"]

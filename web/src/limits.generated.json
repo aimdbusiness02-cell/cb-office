@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "therundown": {
+      "daily": 3000,
+      "monthly": 100000
+    },
+    "the_odds_api": {
+      "daily": 30,
+      "monthly": 450
+    },
+    "hoopsapi": {
+      "daily": 8,
+      "monthly": 240
+    }
+  },
+  "gate_min_graded": 100,
+  "real_money_min_graded": 300,
+  "verified_on": "2026-12-19"
+}

@@ -3,3 +3,7 @@ __pycache__/
 node_modules/
 data/
 *.egg-info/
+
+web/.env.local
+web/node_modules/
+web/dist/
