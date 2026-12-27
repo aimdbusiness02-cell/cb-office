@@ -1,0 +1,7 @@
+# Watchdog: an hourly check that fails (so GitHub emails the repo owner) when the collector looks stalled.
+# Initial values. The external timer ticks every 5 minutes during the window; GitHub's own backup cron is far slower.
+window_utc: {start_hour: 14, end_hour: 7}   # timer runs 14:00-06:59 UTC (22:00-14:59 Manila); end is exclusive, wraps midnight
+grace_minutes_after_window_start: 30        # do not judge the first half hour of the window
+max_tick_age_minutes: 20                    # newest tick older than this inside the window = timer or workflow is down
+min_credits_remaining: 40                   # provider-reported balance below this = running out of credits
+max_pending_result_hours: 14                # a finished game still ungraded this long after tip = scores check is stuck
