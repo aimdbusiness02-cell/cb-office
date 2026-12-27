@@ -6,7 +6,7 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 
 from office.betting import clv as clv_mod
-from office.betting import grading, kelly
+from office.betting import grading, kelly, narrate
 
 OTHER = {"home": "away", "away": "home", "over": "under", "under": "over"}
 SIDES = {"moneyline": ("home", "away"), "spread": ("home", "away"), "total": ("over", "under")}
@@ -88,6 +88,7 @@ def place_bet(conn, *, now: dt.datetime, bet: dict, rules: kelly.Rules, tz_name:
          bet.get("odds_snapshot_at"), bet.get("event_id"))).fetchone()
     if row is None:
         return {"placed": False, "reason": "duplicate bet", "bet_id": None, "stake": 0.0}
+    narrate.bet_placed(conn, bet, row[0])
     return {"placed": True, "reason": s["reason"], "bet_id": row[0], "stake": s["stake"]}
 
 
@@ -109,6 +110,7 @@ def grade_game(conn, *, game_ref: str, home_score: int, away_score: int, final: 
         conn.execute("insert into bankroll_ledger(at, kind, bet_id, amount, note) values (%s,'settle',%s,%s,%s)",
                      (now, bet_id, r.profit, r.outcome))
         n += 1
+    narrate.bets_graded(conn, n, game_ref)
     return n
 
 

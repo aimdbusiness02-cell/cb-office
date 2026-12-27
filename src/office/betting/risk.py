@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from office.betting import kelly, recorder
+from office.betting import kelly, narrate, recorder
 
 REAL = "agent not like 'control\\_%%'"
 
@@ -51,5 +51,6 @@ def place_with_risk(conn, *, now: dt.datetime, bet: dict, rules: kelly.Rules, cf
         return recorder.place_bet(conn, now=now, bet=bet, rules=rules)
     v = check(bet, load_state(conn, bet), cfg, rules.min_stake)
     if not v["ok"]:
+        narrate.risk_veto(conn, bet, v["reason"])
         return {"placed": False, "reason": "risk: " + v["reason"], "bet_id": None, "stake": 0.0}
     return recorder.place_bet(conn, now=now, bet=bet, rules=rules, max_stake=v["max_stake"])
