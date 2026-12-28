@@ -45,3 +45,4 @@ roles:
   desk_writeup:  [gemma_4_31b, gemma_4_26b, groq_gpt_oss_20b]
   bettor_note:   [gemma_4_26b, gemma_4_31b, groq_gpt_oss_20b]
   postmortem:    [gemini_3_1_flash_lite, gemma_4_31b, groq_qwen_27b]
+  intel_news:    [gemini_3_1_flash_lite, gemma_4_31b, groq_gpt_oss_20b, gemma_4_26b]   # news scout: summarises headlines (fallback chain)

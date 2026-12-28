@@ -15,7 +15,7 @@ import yaml
 
 from office.core.config import ROOT, limits
 from office.core.db import connect
-from office.betting import control_bets, kelly, oa_settle, picks, shopper
+from office.betting import control_bets, kelly, oa_settle, picks, sharp_shopper, shopper
 from office.core.events import emit
 from office.gateway import budget
 from office.jobs import runlog
@@ -190,6 +190,19 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     detail["hoops_error"] = f"{type(e).__name__}: {str(e)[:150]}"
                     print(f"  hoops failed: {detail['hoops_error']}")
+            if ok and t.kind == "odds" and t.window == "morning":
+                try:   # sharp shopper: best US-book price vs Pinnacle's fair price (needs the second feed just saved above)
+                    allc = load_all_cfg()
+                    bank = yaml.safe_load(Path(ROOT / "config" / "bankroll.yaml").read_text(encoding="utf-8"))
+                    hcfg = fact_store._cfg()[0]["hoops"]
+                    with conn.transaction():
+                        sp = sharp_shopper.run(conn, now, allc["sharp"], hcfg, kelly.rules_from_config(bank),
+                                               float(bank["starting_bankroll"]), risk_cfg=allc.get("risk"))
+                    detail["sharp"] = sp
+                    print(f"  sharp shopper bets: {sp}")
+                except Exception as e:  # noqa: BLE001
+                    detail["sharp_error"] = f"{type(e).__name__}: {str(e)[:150]}"
+                    print(f"  sharp shopper failed: {detail['sharp_error']}")
             if ok and t.kind == "odds":
                 try:   # plain-code fact sheets for the research agents; never fails the main task
                     with conn.transaction():

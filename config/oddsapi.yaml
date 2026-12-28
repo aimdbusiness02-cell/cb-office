@@ -45,6 +45,20 @@ shopper:
   markets: [moneyline, spread, total]   # spreads and totals are shopped only AT the consensus line (never across lines)
   agents: {moneyline: bettor_shopper, spread: bettor_shopper_spread, total: bettor_shopper_total}   # one agent per market, so each is judged alone
 
+sharp:
+  # Sharp shopper: like the shopper, but the fair price comes from Pinnacle (HoopsAPI second feed, same moment) instead of the
+  # US-book consensus. Price only, no view on the game. Runs after the morning HoopsAPI snapshot. Judged by CLV like everyone.
+  enabled: true
+  agent: bettor_sharp
+  model_id: sharp-v1
+  shopping_books: [draftkings, fanduel, betmgm, betrivers]
+  min_edge: 0.01                   # expected return at Pinnacle's fair price must be at least this
+  max_edge: 0.08                   # above this the price is more likely stale or wrong than generous: skipped
+  min_minutes_to_tip: 30
+  max_snapshot_age_minutes: 20     # the Odds API snapshot must be this fresh when the bet is placed
+  markets: [moneyline, spread, total]   # spreads and totals only AT Pinnacle's line
+  agents: {moneyline: bettor_sharp, spread: bettor_sharp_spread, total: bettor_sharp_total}
+
 sides:
   # The only view-driven bettor: acts only on a desk meeting that ended 'approved' (see docs/DESK.md). Rarely bets.
   enabled: true
@@ -67,7 +81,7 @@ risk:
 picks:
   # Forced pick: one bet on EVERY game, the least bad price among moneyline, spread and total. A baseline, not a strategy
   # (expected CLV about minus the books' margin). Named control_* so it stays out of the gate numbers.
-  enabled: false
+  enabled: true
   agent: control_picks
   model_id: picks-v1
   shopping_books: [draftkings, fanduel, betmgm, betrivers]

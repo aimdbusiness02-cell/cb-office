@@ -8,6 +8,7 @@ Paper betting only. Nothing here claims an edge: every agent is measured by CLV 
 | `bettor_shopper` | no | best moneyline price among the 4 US books vs consensus fair probability (>= 1% and <= 8% edge) | after each morning snapshot (automatic) |
 | `bettor_shopper_spread` | no | same, spreads, only prices AT the consensus line | same |
 | `bettor_shopper_total` | no | same, totals, only prices AT the consensus line | same |
+| `bettor_sharp` (+ `_spread`, `_total`) | no | best US-book price vs PINNACLE's de-vigged fair probability (HoopsAPI, same moment), >= 1% and <= 8% edge, spreads and totals only at Pinnacle's line | after the morning HoopsAPI snapshot (automatic) |
 | `bettor_sides` | yes | acts only on a desk meeting that ended `approved`; bets the best moneyline price at the shifted probability | manually: `python scripts\run_desk.py --place` |
 | `control_picks` | no | one FORCED pick per game: the least bad price among moneyline, spread and total; flat 10 pesos; a baseline, excluded from the gates | after each morning snapshot (automatic) |
 | `control_coin` | no | pipeline check, flat 10 pesos, excluded from the gates | automatic |

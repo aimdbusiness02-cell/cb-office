@@ -1,0 +1,46 @@
+# Intel sources and collectors (the "scouts"). Nothing is fetched from a source unless it is listed here as allowed: true
+# with a verified date and a terms link. Verified 2026-12-28 by web search only (full terms pages not yet read); not legal advice.
+# The project owner chose STRICTLY CLEAN sources on 2026-12-28 (option 2): news headlines only, no injury or lineup feed.
+sources:
+  gdelt_doc:
+    topic: news
+    terms_url: https://www.gdeltproject.org/about.html
+    verified_on: 2026-12-28
+    allowed: true
+    use: "headlines and links only. Article pages are never fetched. Open data, any use allowed, citation required."
+    credit: "News index: The GDELT Project (https://www.gdeltproject.org/)"
+    min_seconds_between_calls: 6
+  nba_injury_report:
+    topic: injuries
+    terms_url: https://www.nba.com/termsofuse
+    verified_on: 2026-12-28
+    allowed: false
+    reason: "decision 24: NBA.com terms bar NBA data used in connection with gambling; needs written permission"
+  espn_injuries:
+    topic: injuries
+    verified_on: 2026-12-28
+    allowed: false
+    reason: "unofficial endpoints, terms of use not read; owner chose strictly clean sources"
+  balldontlie_lineups:
+    topic: lineups
+    terms_url: https://balldontlie.io
+    verified_on: 2026-12-28
+    allowed: false
+    reason: "lineups and injuries are above the free plan (paid)"
+collectors:
+  news:
+    agent: news_scout
+    source: gdelt_doc
+    role: intel_news            # an LLM role in config/llm.yaml (model chain with fallbacks)
+    max_items_per_team: 5
+    window_hours: 36
+    min_items_for_summary: 2
+    max_points: 5
+    max_point_chars: 220
+    max_attempts: 2
+  injuries: {agent: injury_scout, source: null}
+  lineups: {agent: lineup_scout, source: null}
+  stats: {agent: stats_scout, source: null}
+compiler:
+  agent: data_collector         # renamed from stats_collector
+  department: stats
