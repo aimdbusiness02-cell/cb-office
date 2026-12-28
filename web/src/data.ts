@@ -19,6 +19,7 @@ export interface Dash {
 export interface Source {
   load(): Promise<Dash>;
   movement(eventId: string): Promise<Row[]>;
+  events(): Promise<Row[]>;
 }
 
 async function view(name: string): Promise<Row[]> {
@@ -28,6 +29,7 @@ async function view(name: string): Promise<Row[]> {
 }
 
 export const liveSource: Source = {
+  events: () => view("v_events"),
   async load() {
     const [bankroll, overview, agents, open, recent, slip, budget, status, events, upcoming, games] = await Promise.all([
       view("v_bankroll"), view("v_overview"), view("v_agents"), view("v_open_bets"), view("v_recent_bets"),

@@ -1,6 +1,7 @@
 import limits from "./limits.generated.json";
 import { movementChart } from "./chart";
 import type { Dash, Row, Source } from "./data";
+import { officeSection, type OfficeSection } from "./office";
 import { ago, clear, h, money, num, odds, pct, signClass, when, type Child } from "./h";
 
 export interface Opts { mock: boolean; onSignOut?: () => void; onSetup2fa?: (() => void) | undefined }
@@ -26,7 +27,7 @@ function meter(label: string, used: number, cap: number | null | undefined): HTM
   return h("div", { class: "meter" }, `${label}: ${used} / ${cap}`, h("div", { class: "bar" }, h("i", { class: f >= 0.8 ? "hot" : "", style: `width:${(f * 100).toFixed(0)}%` })));
 }
 
-function render(d: Dash, src: Source, o: Opts, root: HTMLElement, keep: { game: string; market: string }): void {
+function render(d: Dash, src: Source, o: Opts, root: HTMLElement, keep: { game: string; market: string }, office: OfficeSection): void {
   const real = d.overview.find((r) => r.scope === "real");
   const ctrl = d.overview.find((r) => r.scope === "control");
   const st = d.status;
@@ -41,6 +42,8 @@ function render(d: Dash, src: Source, o: Opts, root: HTMLElement, keep: { game: 
   root.append(head);
 
   const main = h("main", {});
+  office.setDash(d);
+  main.append(office.el);
   const gate = limits.gate_min_graded;
   const graded = num(real?.graded) ?? 0;
   main.append(sec("Overview", "wide", h("div", { class: "cards" },
@@ -104,8 +107,9 @@ function render(d: Dash, src: Source, o: Opts, root: HTMLElement, keep: { game: 
 
 export function startDashboard(root: HTMLElement, src: Source, o: Opts): void {
   const keep = { game: "", market: "moneyline|home" };
+  const office = officeSection(src, o.mock);
   const load = async (): Promise<void> => {
-    try { render(await src.load(), src, o, root, keep); }
+    try { render(await src.load(), src, o, root, keep, office); }
     catch (e) { clear(root); root.append(h("p", { class: "err", style: "padding:16px" }, e instanceof Error ? e.message : "Load failed.")); }
   };
   void load();

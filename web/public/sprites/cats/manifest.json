@@ -1,0 +1,96 @@
+{
+  "cell": 192,
+  "columns": 8,
+  "feet_anchor": [
+    96,
+    180
+  ],
+  "cut_anchor": [
+    96,
+    152
+  ],
+  "body_height_px": 140,
+  "view": "front (SE); mirror horizontally for the other direction",
+  "animations": {
+    "idle_stand": {
+      "row": 0,
+      "frames": 4,
+      "fps": 4,
+      "anchor": "feet"
+    },
+    "walk": {
+      "row": 1,
+      "frames": 8,
+      "fps": 10,
+      "anchor": "feet"
+    },
+    "sit_idle": {
+      "row": 2,
+      "frames": 4,
+      "fps": 4,
+      "anchor": "cut"
+    },
+    "sit_type": {
+      "row": 3,
+      "frames": 6,
+      "fps": 8,
+      "anchor": "cut"
+    },
+    "sit_wait": {
+      "row": 4,
+      "frames": 6,
+      "fps": 5,
+      "anchor": "cut"
+    },
+    "sit_sleep": {
+      "row": 5,
+      "frames": 4,
+      "fps": 2,
+      "anchor": "cut"
+    },
+    "meeting_listen": {
+      "row": 6,
+      "frames": 4,
+      "fps": 4,
+      "anchor": "cut"
+    },
+    "meeting_talk": {
+      "row": 7,
+      "frames": 6,
+      "fps": 8,
+      "anchor": "cut"
+    },
+    "count_coins": {
+      "row": 8,
+      "frames": 6,
+      "fps": 6,
+      "anchor": "cut"
+    },
+    "stamp_paper": {
+      "row": 9,
+      "frames": 6,
+      "fps": 7,
+      "anchor": "cut"
+    }
+  },
+  "agents": [
+    "stats_collector",
+    "odds_clerk",
+    "schedule_clerk",
+    "fact_clerk",
+    "analyst",
+    "skeptic",
+    "control_coin",
+    "bettor_shopper",
+    "bettor_shopper_spread",
+    "bettor_shopper_total",
+    "bettor_sides",
+    "head_of_desk",
+    "risk_officer",
+    "api_budget_officer",
+    "bankroll_manager",
+    "bet_recorder",
+    "grader",
+    "auditor"
+  ]
+}

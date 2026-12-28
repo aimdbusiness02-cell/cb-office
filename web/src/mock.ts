@@ -36,4 +36,22 @@ function movement(): Row[] {
   return rows;
 }
 
-export const mockSource: Source = { load: async () => dash, movement: async () => movement() };
+// scripted events, one new every poll, so ?mock=1 shows every cat state (marked MOCK on screen)
+const SCRIPT: [string, string, string, string][] = [
+  ["odds_clerk", "stats", "working", "morning snapshot: 8 events (mock)"], ["fact_clerk", "stats", "working", "fact sheets built (mock)"],
+  ["analyst", "research", "debating", "analyst: valid (mock)"], ["skeptic", "research", "debating", "skeptic: valid (mock)"],
+  ["head_of_desk", "management", "working", "meeting closed (mock)"], ["control_coin", "bettors", "sizing", "bet #1 (mock)"],
+  ["bankroll_manager", "finance", "sizing", "sized bet #1 (mock)"], ["bet_recorder", "records", "working", "recorded bet #1 (mock)"],
+  ["stats_collector", "stats", "waiting_data", "waiting for results (mock)"], ["api_budget_officer", "management", "budget_exhausted", "snapshot refused (mock)"],
+  ["grader", "records", "working", "graded 1 bet (mock)"], ["bettor_shopper", "bettors", "waiting_data", "waiting for prices (mock)"],
+];
+const feed: Row[] = [];
+let n = 0;
+function nextEvents(): Row[] {
+  const [agent, department, state, message] = SCRIPT[n % SCRIPT.length]!;
+  n++;
+  feed.push({ event_id: n, ts: new Date().toISOString(), agent, department, action: "mock", state, severity: "info", message });
+  return feed.slice(-100);
+}
+
+export const mockSource: Source = { load: async () => dash, movement: async () => movement(), events: async () => nextEvents() };

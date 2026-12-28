@@ -29,3 +29,7 @@ td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
 .login h1 { margin:0; font-size:20px; } .err { color:var(--bad); min-height:1.2em; } .mock { background:var(--sun); text-align:center; padding:4px; font-size:12px; }
 .legend span { margin-right:12px; font-size:12px; } .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; }
 select { font:inherit; padding:6px; border-radius:8px; border:2px solid var(--line); max-width:100%; }
+.office-row { display:flex; gap:12px; flex-wrap:wrap; } .stage { flex:1 1 640px; min-width:300px; background:#fdf6ee; border-radius:12px; overflow:hidden; }
+.stage canvas { display:block; max-width:100%; }
+.panel { flex:0 0 270px; max-width:100%; } .panel h3 { margin:0 0 2px; font-size:16px; } .panel h4 { margin:10px 0 4px; font-size:12px; color:var(--mute); text-transform:uppercase; }
+.badge { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; } .badge.live { background:var(--mint); color:#14482f; } .badge.replay { background:var(--sun); color:#5b4510; }
